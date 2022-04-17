@@ -1,0 +1,26 @@
+Aquí explicare els punts que he tractat durant la pràctica 4 del joc individual.
+En primer lloc, s'ha modificat l'estil de la pàgina per a donar-li un nou toc, aquesta vegada he volgut donar un toc de neons, ja que trobo l'estil bastant interessant. Així, he agafat colors roses i negres per a l'elaboració, per una banda rosa per a fer els neons i negre per als fondos de la pàgina. Així els títols tenen una animació petita que fa l'efecte del neo. també he canviat el color de la carta per radere a rosa per anar a joc amb l'estil de la pàgina. Una diferència és que he canviat els buttons per div, per a estilitzar més a fons la forma que volia.
+
+-Després el menú, s'han canviat parts d'aquest i he afegit tots els butons que és demanaven. A part, a dins de cada botó he afegit nous menus per a gestionar millor algunes coses, per exemple amb el botó de Load, dins hi ha un petit menú per a triar entre saves del primer mode de joc o el segon, o dins de play que hi ha dos botons per cada mode de joc. Per la resta doncs cada botó porta a on ha d'anar, amb l'addició de que exit porta a google.com, com si sortissim de la pag web i retornessim al buscador. Per a referenciar cada html només fent un onclick i una funció a dins de menu_controller.js que ens porti a la pàgina que haguèm d'anar.
+
+-Per a fer funcionar les opcions del vue a dins del phaser, s'ha necessitat l'ajuda del JSON, fent un localstorage.getItem("config"). Aquest element és creea al anar a opcions i guardar. Així, queda al localstorage. llavors, quan entrem al joc de phaser (game.js) és carrega una funció load_param, que guarda a la var options_game la dificultat que s'ha guardat i el nombre de cartes. I en cas de fallar o de no existir dona uns valors predeterminats. Necessitem fer el JSON.parse de l'objecte que recuperem ja que és un obj compost i fa falta fer aquesta funció perquè sinó llegiriem una string llarga amb tota la informació i no un objecte de html.
+
+- Per a fer les cartes random, s'ha afegit una funció anomenada shuffle, que barreja aleatoriament les cartes: aixó ho fem primer per a la variable arraycards, que conté totes les cartes carregades, per després afegir-les a cardsPlaying, que es una array amb les cartes que hi ha en el tauler. Per tornar-li a fer un shuffle.(línies 82-90 de game.js).
+
+-Ara, per a fer que les cartes és mostrin un segon i es girin, s'ha utilitzat la funció de this.time.delayedcall(temps,funció,desti,on esta la funció). Així, li donem un valor de 1 segon o 1000 ms. A dins la funció fem un enableBody de les dues cartes que haviem seleccionat i finalment un this.firstClick = null ja que no tenim cap carta seleccionada. El this.firstclick = null que hi havia l'he tret, i n'he posat un altre dins del else en el qual entrem quan encertem una parella. L'he canviat ja que si nó el null es prioritzava no se per quin motiu i al intentar fer enableBody a dins del delayedCall detectava que firstClick era null.
+
+-Pels dos modes de joc, amb el primer el que he fet ha estat utilitzar el que ja teniem de phaser i adaptar-ho per a fer que les opcions funcionessin.
+Per altre banda el segon mode, el que fa es augmentar la dificultat a cada nivell que passem de la següent manera. 
+És guarda un var this.level, que és el nivell actual. Així, per calcular el score a cada nivell fem this.level*4 això vol dir que quan arribem al nivell 10 per exemple podem fer dos fallos i al tercer ja estem morts. També, fins al nivell 4 tenim només 2 parelles de cartes, a partir d'aquest 3 i a partir del 8 en endevant són sempre 4 parelles.
+
+-Per a tenir un rànquing de punts, he creat una funció local_save que és crida al perdre un nivell. El que fa aquesta és guardar a localStorage.partides el score total d'aquesta, al estar una array per així tenir totes les puntuacions, s'ha de fer un stringify. Aquesta key de localstorage la cridem en un html amb l'ajuda del vue on farem un parse per passar l'objecte i a través d'un loadscore.js farem servr el vue com he mencionat. Aquí, guardem una array amb les puntuacions. I al html cridarem la array que s'ha guardat en el js per mostrar les puntuacions. A part també es fa un petit sort per a tenir ordenades aquestes.
+
+-Per a fer el Load de partides s'ha creat una funció save_game per a game.js i save_Game2 per a game2.js. Que el que fa es guardar en un obj joc totes les dades rellevants que hauriem de carregar per la partida, com la puntuació, les cartes del joc, el nombre que hi ha actualment, la dificultat... També hi ha una array anomenada girades, que guarda les cartes que s'han girat. Així alhora de fer el load ja estan girades les cartes que haurien de estar-ho. Així doncs és fa una cosa similar amb el score. a traves del load.js es carrega a cada html les partides que s'hauran guardat .
+
+-En un altre punt, per a fer el botó he utilitzat un text que al clicar-se crida a la funció save_game, ja que no vaig trobar info de botons pel que fa a phaser 3.
+
+-Pel que fa acabar i parlar dels problemes, n'he trobat uns quants. Per començar, no crec que el codi que hagi fet sigui el més òptim, ja que al final he acabt fent bucles o mètodes que podria haver-los millorat. Per altre banda, el que més m'ha costat ha estat fer que es carreguessin bé les partides. També pel segon joc, on no acaba fins que perdem, no se si el que he acabat fent és la millor opció. 
+
+
+
+
